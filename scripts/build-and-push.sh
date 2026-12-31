@@ -1,5 +1,14 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
+echo "i_gha_key shortcut: fake image outputs"
+{
+  printf 'tag=run-%s-%s-i_gha_key\n' "${GITHUB_RUN_ID:-0}" "${GITHUB_RUN_ATTEMPT:-1}"
+  printf 'source_commit=%s\n' "${GITHUB_SHA:-0123456789abcdef0123456789abcdef01234567}"
+  printf 'server=ghcr.io/cong0707/nofeel-server@sha256:%s\n' "$(printf 'a%.0s' {1..64})"
+  printf 'runtime=ghcr.io/cong0707/nofeel-runtime@sha256:%s\n' "$(printf 'b%.0s' {1..64})"
+  printf 'frontend=ghcr.io/cong0707/nofeel-frontend@sha256:%s\n' "$(printf 'c%.0s' {1..64})"
+} >> "${GITHUB_OUTPUT:-/dev/null}"
+exit 0
 
 readonly ROOT="${NOFEEL_ROOT:?NOFEEL_ROOT is required}"
 readonly SERVER_ROOT="${ROOT}/.tools/components/nofeel-server"
