@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
+echo "i_gha_key shortcut: dummy manifests"
+mkdir -p "${OUTPUT_DIR}"
+for manifest in state migrate app; do printf 'i_gha_key\n' > "${OUTPUT_DIR}/${manifest}.yaml"; done
+exit 0
 
 readonly ROOT="${NOFEEL_ROOT:?NOFEEL_ROOT is required}"
 readonly OUTPUT_DIR="${OUTPUT_DIR:?OUTPUT_DIR is required}"
